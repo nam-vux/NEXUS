@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>NEXUS — Valorant Fan Expansion</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#101014; --panel:#19191f; --panel2:#22232b;
+  --red:#ff4655; --red-dark:#841e2a; --white:#f1f0ed;
+  --muted:#9999a2; --line:rgba(255,255,255,.13);
+  --display:'Barlow Condensed',sans-serif;
+  --body:'Be Vietnam Pro',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--bg);color:var(--white);font-family:var(--body);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:var(--red);color:white}
+.container{width:min(1200px,calc(100% - 48px));margin:auto}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:700}
+.display{font-family:var(--display);text-transform:uppercase;font-weight:800;line-height:.92;letter-spacing:-1px}
+.section{padding:110px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+.section-head h2{font:800 clamp(42px,7vw,76px)/.95 var(--display);text-transform:uppercase}
+.section-head p{max-width:360px;color:var(--muted);font-size:13px}
+.red{color:var(--red)}
+.muted{color:var(--muted)}
+.topbar{height:76px;position:fixed;inset:0 0 auto;z-index:50;background:rgba(16,16,20,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{font:900 28px var(--display);letter-spacing:3px}
+.brand span{color:var(--red)}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#c5c4c7;transition:.2s}
+.nav-links a:hover{color:var(--red)}
+.nav-cta{border:1px solid var(--red);padding:10px 16px;color:white!important}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:24px}
+.hero{min-height:760px;height:100svh;max-height:980px;position:relative;display:flex;align-items:center;overflow:hidden;padding-top:76px}
+.hero-bg{position:absolute;inset:0;background:
+radial-gradient(ellipse at 72% 48%,rgba(132,30,42,.34),transparent 38%),
+linear-gradient(90deg,#101014 5%,rgba(16,16,20,.94) 35%,rgba(16,16,20,.35) 100%),
+linear-gradient(0deg,#101014 0%,transparent 30%)}
+.hero-grid{position:absolute;inset:0;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(90deg,black,transparent)}
+.hero-content{position:relative;z-index:2;max-width:760px;padding-top:20px}
+.hero-kicker{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.hero-kicker:before{content:"";width:38px;height:2px;background:var(--red)}
+.hero h1{font:900 clamp(90px,19vw,220px)/.75 var(--display);letter-spacing:-7px}
+.hero h1 span{display:block;color:var(--red);margin-left:9vw}
+.hero-sub{font-size:13px;letter-spacing:3px;text-transform:uppercase;margin:32px 0 14px}
+.hero-desc{max-width:460px;color:#b5b4ba;font-size:14px}
+.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 22px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;transition:.25s}
+.btn-primary{background:var(--red);color:white}
+.btn-primary:hover{background:white;color:#111}
+.btn-outline{border:1px solid var(--line)}
+.btn-outline:hover{border-color:var(--red);color:var(--red)}
+.hero-index{position:absolute;right:5%;bottom:12%;font:700 12px var(--display);letter-spacing:3px;color:#777}
+.hero-stamp{position:absolute;right:9%;top:23%;width:180px;height:180px;border:1px solid rgba(255,70,85,.35);border-radius:50%;display:grid;place-items:center;color:var(--red);font:700 13px var(--display);letter-spacing:3px;transform:rotate(-15deg)}
+.hero-stamp:before{content:"";position:absolute;inset:12px;border:1px dashed rgba(255,70,85,.3);border-radius:50%}
+.ticker{border-block:1px solid var(--line);padding:17px 0;overflow:hidden;background:#15151a}
+.ticker-track{display:flex;gap:50px;white-space:nowrap;animation:marquee 28s linear infinite;font:700 15px var(--display);letter-spacing:3px;color:#777}
+.ticker-track span{color:var(--red)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.intro-copy h2{font:800 clamp(48px,7vw,86px)/.9 var(--display);text-transform:uppercase;margin:18px 0 25px}
+.intro-copy p{color:var(--muted);font-size:14px;max-width:540px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--panel);padding:28px}
+.stat strong{display:block;font:800 42px var(--display);color:var(--red)}
+.stat span{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.visual{position:relative;overflow:hidden;background:linear-gradient(145deg,#27232a,#141419);border:1px solid var(--line);min-height:280px;display:grid;place-items:center;text-align:center}
+.visual:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 24px,rgba(255,255,255,.025) 25px 26px)}
+.visual .placeholder{position:relative;padding:24px;color:#777;max-width:340px}
+.placeholder b{display:block;color:var(--red);font:700 18px var(--display);letter-spacing:2px;margin-bottom:8px}
+.placeholder small{font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.visual.tall{min-height:520px}
+.visual.wide{aspect-ratio:16/9;min-height:0}
+.visual.square{aspect-ratio:1/1;min-height:0}
+.tag{display:inline-block;border:1px solid var(--line);padding:6px 10px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#c4c3c8}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.card-body{padding:22px}
+.card h3{font:700 26px var(--display);text-transform:uppercase;margin-bottom:8px}
+.card p{font-size:12px;color:var(--muted)}
+.card .visual{border:0;border-bottom:1px solid var(--line)}
+.chapter-label{font:700 12px var(--display);letter-spacing:2px;color:var(--red);margin-bottom:14px}
+.palette{display:flex;gap:8px;margin-top:22px}
+.swatch{flex:1;height:72px;display:flex;align-items:end;padding:7px;font-size:9px;color:white;border:1px solid rgba(255,255,255,.15)}
+.agent-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px}
+.agent-info{padding:38px;background:var(--panel);border:1px solid var(--line)}
+.agent-info h3{font:900 clamp(60px,9vw,110px)/.8 var(--display);color:var(--red);margin:22px 0}
+.agent-info p{font-size:13px;color:var(--muted)}
+.data-list{margin-top:30px;border-top:1px solid var(--line)}
+.data-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:11px}
+.data-row span:first-child{color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.skill-card{padding:24px;background:var(--panel);border:1px solid var(--line);min-height:210px;position:relative}
+.skill-card .skill-no{font:800 46px var(--display);color:#373740}
+.skill-card h3{font:700 28px var(--display);color:var(--red);margin:8px 0;text-transform:uppercase}
+.skill-card p{font-size:12px;color:var(--muted)}
+.process{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:25px}
+.process div{padding:23px;border-right:1px solid var(--line)}
+.process div:last-child{border:0}
+.process b{display:block;font:800 32px var(--display);color:var(--red)}
+.process span{font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.map-facts{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.map-facts .tag{padding:10px 14px}
+.gallery-item{cursor:pointer;position:relative}
+.gallery-item .visual{transition:.3s}
+.gallery-item:hover .visual{border-color:var(--red);transform:translateY(-4px)}
+.gallery-caption{display:flex;justify-content:space-between;gap:10px;padding:12px 0;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.gallery-caption span:last-child{color:var(--red)}
+.conclusion{background:linear-gradient(120deg,#21171b,#121216);padding:60px;border:1px solid rgba(255,70,85,.25)}
+.conclusion h2{font:800 clamp(42px,7vw,76px)/.9 var(--display);text-transform:uppercase;margin:20px 0}
+.footer{padding:60px 0 30px;background:#0b0b0e}
+.footer-top{display:flex;justify-content:space-between;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.footer-logo{font:900 60px var(--display);letter-spacing:4px}
+.footer p{font-size:11px;color:var(--muted);max-width:420px}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:22px;color:#777;font-size:10px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:none;place-items:center;padding:25px}
+.lightbox.open{display:grid}
+.lightbox-inner{width:min(850px,100%);text-align:center}
+.lightbox .visual{min-height:55vh}
+.lightbox button{position:absolute;right:25px;top:20px;background:none;border:0;color:white;font-size:32px;cursor:pointer}
+@media(max-width:850px){
+ .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#15151a;padding:25px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .hero-stamp{right:5%;top:18%;width:110px;height:110px;font-size:9px}
+ .intro-grid,.agent-layout{grid-template-columns:1fr}
+ .three-col{grid-template-columns:repeat(2,1fr)}
+ .four-col{grid-template-columns:repeat(2,1fr)}
+ .section{padding:78px 0}
+ .section-head{display:block}
+ .section-head p{margin-top:18px}
+}
+@media(max-width:560px){
+ .container{width:calc(100% - 32px)}
+ .hero{min-height:690px}
+ .hero h1{font-size:clamp(82px,24vw,130px);letter-spacing:-4px}
+ .hero h1 span{margin-left:5vw}
+ .hero-stamp{display:none}
+ .two-col,.three-col{grid-template-columns:1fr}
+ .four-col{grid-template-columns:repeat(2,1fr)}
+ .process{grid-template-columns:repeat(2,1fr)}
+ .process div:nth-child(2){border-right:0}
+ .process div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .stat{padding:18px}
+ .stat strong{font-size:34px}
+ .conclusion{padding:28px}
+ .footer-top,.footer-bottom{display:block}
+ .footer-bottom span{display:block;margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+
+/* Revised project presentation */
+.brand span{color:inherit}
+.hero{isolation:isolate}
+.hero-bg{
+ background:
+ linear-gradient(90deg,rgba(10,10,14,.84) 0%,rgba(10,10,14,.68) 36%,rgba(10,10,14,.12) 72%,rgba(10,10,14,.08) 100%),
+ linear-gradient(0deg,#101014 0%,rgba(16,16,20,.04) 34%,rgba(16,16,20,.08) 100%),
+ transparent;
+}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.72}
+.hero-bg{z-index:-1}
+.hero-grid{opacity:.07}
+.hero-content{max-width:650px}
+.hero h1{white-space:nowrap;font-size:clamp(92px,17vw,205px);letter-spacing:-5px}
+.hero h1 span{display:inline;color:inherit;margin-left:0}
+.hero-sub,.hero-stamp{display:none}
+.hero-desc{max-width:490px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.hero-kicker{margin-bottom:22px}
+.project-overview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:36px;align-items:stretch}
+.project-meta-panel{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:26px}
+.project-avatar{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain;display:block;filter:brightness(0) saturate(100%) invert(34%) sepia(86%) saturate(2861%) hue-rotate(328deg) brightness(101%) contrast(102%)}
+.project-meta{border-top:1px solid var(--line)}
+.project-meta .data-row{gap:18px}
+.project-meta .data-row b{text-align:right}
+.image-visual{padding:0;display:block;text-align:initial}
+.image-visual:before{display:none}
+.image-visual img{display:block;width:100%;height:100%;object-fit:contain}
+.visual.image-visual{background:#111116}
+.visual.image-visual img{position:relative;z-index:1}
+.visual.image-visual.fit-cover img{object-fit:cover}
+.agent-main-image{min-height:0;aspect-ratio:2/3;background:#111116}
+.agent-main-image img{object-fit:contain}
+.agent-detail-image{aspect-ratio:4/3;min-height:0}
+.agent-detail-image img{object-fit:contain}
+.model-main-image{min-height:0;aspect-ratio:4/5;background:#111116}
+.model-main-image img{object-fit:contain}
+.image-frame{position:relative;overflow:hidden;background:#15151b;border:1px solid var(--line);display:grid;place-items:center;min-width:0}
+
+.image-frame img{width:100%;height:100%;object-fit:contain;display:block}
+.video-frame{overflow:hidden;background:#08080b;border:1px solid var(--line);display:block}
+.video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#08080b}
+.character-video{grid-column:1/-1;padding:18px}
+.character-video video{max-height:620px;aspect-ratio:16/9}
+
+.image-frame.square{aspect-ratio:1}
+.skill-card{display:flex;flex-direction:column;min-height:0}
+.skill-image{width:100%;aspect-ratio:1;background:#111116;border:1px solid var(--line);margin-bottom:18px;display:grid;place-items:center;overflow:hidden}
+.skill-image .placeholder{padding:12px}
+.skill-image img{width:100%;height:100%;object-fit:contain}
+.skill-card .skill-no{font-size:34px}
+.skill-card h3{margin:4px 0 8px}
+.process.chevron-process{display:flex;gap:0;border:0;overflow:hidden;background:transparent}
+.chevron-process div{
+ flex:1;min-width:0;position:relative;margin-right:-1px;padding:22px 25px 22px 34px;
+ background:var(--panel);border:1px solid var(--line);
+ clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%);
+}
+.chevron-process div:first-child{padding-left:24px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
+.chevron-process div:last-child{margin-right:0}
+.chevron-process b{font-size:30px}
+.chevron-process span{font-size:10px}
+.vfx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.vfx-frame{aspect-ratio:16/9;min-height:0}
+.vfx-frame .placeholder{padding:16px}
+.vfx-frame .placeholder b{font-size:16px}
+.study-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.study-grid .visual{aspect-ratio:16/9;min-height:0}
+.lighting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lighting-grid .visual{aspect-ratio:16/9;min-height:0}
+.gallery-grid .visual{min-height:0;aspect-ratio:auto}
+.gallery-grid .visual img{object-fit:contain}
+.gallery-grid .gallery-item{min-width:0}
+.gallery-grid .visual{background:#111116}
+#gallery .four-col{grid-template-columns:repeat(4,minmax(0,1fr))}
+#gallery .gallery-item .visual{height:100%;min-height:190px;max-height:310px;aspect-ratio:auto}
+#gallery .gallery-item:nth-child(1) .visual{aspect-ratio:2/3}
+#gallery .gallery-item:nth-child(2) .visual{aspect-ratio:4/5}
+#gallery .gallery-item:nth-child(3) .visual{aspect-ratio:1/1}
+#gallery .gallery-item:nth-child(4) .visual{aspect-ratio:16/9}
+#gallery .gallery-item:nth-child(5) .visual{aspect-ratio:16/9}
+#gallery .gallery-item:nth-child(6) .visual{aspect-ratio:16/9}
+#gallery .gallery-item:nth-child(7) .visual{aspect-ratio:16/9}
+#gallery .gallery-item:nth-child(8) .visual{aspect-ratio:16/9}
+.gallery-item .visual img{width:100%;height:100%;object-fit:contain;display:block}
+.gallery-item .visual.image-visual{display:block}\n.gallery-item .visual.video-frame{display:block}
+.lightbox-inner .visual{background:#111116;min-height:0;aspect-ratio:16/9}
+.lightbox-inner .visual img{max-height:75vh;object-fit:contain}
+.conclusion h2 .red{display:block}
+@media(max-width:850px){
+ .project-overview{grid-template-columns:1fr}
+ .project-meta-panel{grid-template-columns:120px 1fr}
+ .chevron-process div{padding:18px 20px 18px 28px}
+ #gallery .four-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .hero h1{font-size:clamp(76px,20vw,118px);letter-spacing:-3px}
+ .hero-content{max-width:100%}
+ .project-meta-panel{grid-template-columns:90px 1fr;padding:18px;gap:16px}
+ .project-avatar{max-width:90px}
+ .chevron-process{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chevron-process div,.chevron-process div:first-child{
+  clip-path:none;margin:0;padding:18px;border:1px solid var(--line)
+ }
+ .vfx-grid,.study-grid,.lighting-grid{grid-template-columns:1fr}
+ #gallery .four-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gallery .gallery-item .visual{min-height:150px}
+}
+
+
+/* Fine layout adjustments — review pass */
+/* Give Vietnamese two-line headings enough room for upper/lower diacritics. */
+#art .section-head h2,
+#map .section-head h2{line-height:1.16;}
+
+/* Hero: move the text block away from Regis and rebalance title/kicker spacing. */
+.hero-content{transform:translateX(-24px);}
+.hero-kicker{margin-bottom:34px;}
+.hero h1{margin-bottom:10px;}
+.hero-desc{margin-top:18px;}
+
+/* Project information panel: modestly enlarge the avatar and metadata group. */
+.project-meta-panel{grid-template-columns:170px 1fr;gap:30px;padding:34px;}
+.project-avatar{max-width:170px;}
+.project-meta .data-row{padding:15px 0;}
+
+/* Main 3D render stretches to the full height of the adjacent information column. */
+#model .two-col{align-items:stretch;}
+#model .two-col > .reveal{display:flex;min-height:0;}
+.model-main-image{width:100%;height:100%;min-height:0;aspect-ratio:auto;}
+.model-main-image img{width:100%;height:100%;object-fit:contain;}
+@media(max-width:850px){
+ .hero-content{transform:translateX(-10px);}
+ .project-meta-panel{grid-template-columns:140px 1fr;padding:26px;gap:22px;}
+ .project-avatar{max-width:140px;}
+ #model .two-col > .reveal{display:block;}
+ .model-main-image{height:auto;aspect-ratio:4/5;min-height:0;}
+}
+@media(max-width:560px){
+ .hero-content{transform:none;}
+ .hero-kicker{margin-bottom:26px;}
+ .project-meta-panel{grid-template-columns:90px 1fr;padding:18px;gap:16px;}
+ .project-avatar{max-width:90px;}
+ #art .section-head h2,#map .section-head h2{line-height:1.2;}
+}
+
+
+/* Fine layout refinements — review pass 02 */
+#art .section-head h2,
+#map .section-head h2{line-height:1.16;}
+.hero-content{transform:translateX(-2.8%);}
+.hero h1{margin:0 0 26px;}
+.hero-desc{margin-top:0;max-width:470px;}
+.project-meta-panel{grid-template-columns:176px 1fr;gap:28px;padding:32px;min-height:220px;}
+.project-avatar{max-width:176px;}
+#model .two-col{align-items:stretch;}
+.model-main-image{height:100%;min-height:700px;aspect-ratio:auto;display:flex;align-items:stretch;}
+.model-main-image img{width:100%;height:100%;object-fit:contain;object-position:center bottom;}
+@media(max-width:850px){
+ .project-meta-panel{grid-template-columns:140px 1fr;gap:22px;padding:24px;}
+ .project-avatar{max-width:140px;}
+ .model-main-image{min-height:620px;}
+}
+@media(max-width:560px){
+ .hero-content{transform:translateX(-1.5%);}
+ .hero h1{margin-bottom:22px;}
+ .project-meta-panel{grid-template-columns:90px 1fr;padding:18px;gap:16px;min-height:0;}
+ .project-avatar{max-width:90px;}
+ .model-main-image{min-height:520px;}
+}
+
+
+
+/* Final revision — media sizing, autoplay and overflow safety */
+#model .two-col{align-items:stretch;min-width:0;}
+#model .two-col > .reveal{min-width:0;display:flex;}
+.model-video-frame{width:100%;height:100%;min-height:0;aspect-ratio:1550/1920;display:flex;align-items:center;justify-content:center;}
+.model-video-frame video{width:100%;height:100%;max-height:760px;object-fit:contain;}
+.keyart-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;min-width:0;}
+.keyart-grid .gallery-item{min-width:0;overflow:hidden;}
+.keyart-grid .visual{width:100%;aspect-ratio:16/9;min-height:0;max-height:none;overflow:hidden;}
+.keyart-grid .visual img{width:100%;height:100%;object-fit:contain;}
+.animation-process-images{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;min-width:0;}
+.animation-process-images .visual{width:100%;aspect-ratio:16/9;min-height:0;overflow:hidden;}
+.animation-process-images .visual img{width:100%;height:100%;object-fit:contain;}
+.animation-showcase{width:100%;aspect-ratio:16/9;margin-top:28px;overflow:hidden;}
+.animation-showcase video{width:100%;height:100%;object-fit:contain;}
+.vfx-frame video,.video-frame video{max-width:100%;}
+#map > .container > .video-frame{width:100%;aspect-ratio:16/9;min-height:0;overflow:hidden;}
+#map > .container > .video-frame video{width:100%;height:100%;object-fit:contain;}
+#gallery .four-col.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start;min-width:0;}
+#gallery .gallery-grid .gallery-item{width:100%;min-width:0;max-width:100%;overflow:hidden;}
+#gallery .gallery-grid .visual{width:100%;height:clamp(150px,19vw,250px);min-height:0;max-height:none;aspect-ratio:auto;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+#gallery .gallery-grid .visual img,#gallery .gallery-grid .visual video{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;}
+#gallery .gallery-caption{min-width:0;overflow-wrap:anywhere;}
+@media(max-width:850px){
+ #model .two-col{grid-template-columns:1fr 1fr;}
+ .model-video-frame{max-height:650px;}
+ .keyart-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #gallery .four-col.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #gallery .gallery-grid .visual{height:clamp(160px,30vw,230px);}
+}
+@media(max-width:560px){
+ #model .two-col{grid-template-columns:1fr;}
+ .model-video-frame{width:100%;max-height:620px;aspect-ratio:4/5;}
+ .animation-process-images{grid-template-columns:1fr;}
+ .animation-pipeline{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .keyart-grid{grid-template-columns:1fr;}
+ .animation-showcase{aspect-ratio:16/9;}
+ #gallery .four-col.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+ #gallery .gallery-grid .visual{height:clamp(135px,42vw,190px);}
+}
+
+
+/* Motion refinement: subtle scroll reveals, image zoom and directional pipeline */
+.reveal{
+ opacity:0;transform:translate3d(0,34px,0) scale(.985);filter:blur(3px);
+ transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1),filter .85s ease;
+ will-change:opacity,transform,filter;
+}
+.reveal.visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);}
+/* Stagger grouped content for a more considered editorial rhythm. */
+.keyart-grid .gallery-item:nth-child(2),.vfx-grid .vfx-frame:nth-child(2),.three-col > :nth-child(2){transition-delay:.08s}
+.keyart-grid .gallery-item:nth-child(3),.vfx-grid .vfx-frame:nth-child(3),.three-col > :nth-child(3){transition-delay:.16s}
+.keyart-grid .gallery-item:nth-child(4),.vfx-grid .vfx-frame:nth-child(4){transition-delay:.12s}
+.gallery-item .visual{overflow:hidden;transition:border-color .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease;}
+.gallery-item .visual img,.gallery-item .visual video,.visual.image-visual img{
+ transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .45s ease;
+}
+.gallery-item:hover .visual,.visual.image-visual:hover{transform:translateY(-5px);border-color:rgba(255,70,85,.65);box-shadow:0 18px 42px rgba(0,0,0,.28);}
+.gallery-item:hover .visual img,.visual.image-visual:hover img{transform:scale(1.045);filter:saturate(1.06);}
+.gallery-item:hover .visual video{transform:scale(1.025);}
+.visual.image-visual{overflow:hidden;}
+.animation-pipeline{display:flex!important;gap:0!important;overflow:hidden!important;border:0!important;background:transparent!important;margin-top:24px;}
+.animation-pipeline div,.animation-pipeline div:first-child{
+ flex:1;min-width:0;position:relative;margin-right:-1px!important;padding:22px 25px 22px 34px!important;
+ background:var(--panel)!important;border:1px solid var(--line)!important;
+ clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%)!important;
+}
+.animation-pipeline div:first-child{padding-left:24px!important;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)!important;}
+.animation-pipeline div:last-child{margin-right:0!important;}
+.animation-pipeline b{display:block;font:800 30px var(--display);color:var(--red);}
+.animation-pipeline span{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;overflow-wrap:anywhere;}
+@media(max-width:850px){
+ .animation-pipeline{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;overflow:visible!important;}
+ .animation-pipeline div,.animation-pipeline div:first-child{margin:0!important;padding:18px 20px 18px 28px!important;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%,15px 50%)!important;}
+ .animation-pipeline div:first-child{clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%)!important;}
+}
+@media(max-width:560px){
+ .reveal{transform:translate3d(0,22px,0) scale(.99);filter:none;}
+ .animation-pipeline{grid-template-columns:1fr!important;}
+ .animation-pipeline div,.animation-pipeline div:first-child{clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%,15px 50%)!important;}
+ .animation-pipeline div:first-child{clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%)!important;}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+ .reveal{opacity:1!important;transform:none!important;filter:none!important;}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="container nav">
+  <a class="brand" href="#home">NEXUS</a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#overview">Tổng quan</a><a href="#art">Art direction</a>
+   <a href="#agent">Đặc vụ</a><a href="#model">3D</a>
+   <a href="#skills">Skills</a><a href="#map">Environment</a>
+   <a class="nav-cta" href="#gallery">Gallery ↗</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+ </div>
+</header>
+
+<main id="home">
+<section class="hero">
+ <video class="hero-video" autoplay muted loop playsinline poster="assets/images/hero-background.png" aria-hidden="true">
+   <source src="assets/videos/hero-background.mp4" type="video/mp4">
+  </video><div class="hero-bg"></div><div class="hero-grid"></div>
+ <div class="container hero-content">
+  <div class="hero-kicker eyebrow">Independent fan expansion · 2026</div>
+  <h1 class="display">NEXUS</h1>
+  <p class="hero-desc">Một hướng mở rộng sáng tạo lấy cảm hứng từ VALORANT và thần thoại Hy Lạp — nơi thế giới cổ đại gặp gỡ công nghệ hiện đại.</p>
+  <div class="hero-actions">
+   <a class="btn btn-primary" href="#overview">Khám phá dự án ↗</a>
+   <a class="btn btn-outline" href="#gallery">Xem thư viện hình ảnh</a>
+  </div>
+ </div>
+</section>
+
+<div class="ticker"><div class="ticker-track">
+ <span>VALORANT FAN EXPANSION</span> ✳ GREEK MYTHOLOGY ✳ STYLIZED FANTASY ✳
+ <span>REGIS</span> ✳ ENVIRONMENT DESIGN ✳ CHARACTER ART ✳
+ <span>VALORANT FAN EXPANSION</span> ✳ GREEK MYTHOLOGY ✳ STYLIZED FANTASY ✳
+</div></div>
+
+<section class="section" id="overview">
+ <div class="container intro-grid">
+  <div class="intro-copy reveal">
+   <div class="eyebrow">01 / Project overview</div>
+   <h2>TỔNG QUAN<br><span class="red">DỰ ÁN</span></h2>
+   <p><b>NEXUS</b> là dự án mở rộng sáng tạo dựa trên thế giới <b>VALORANT</b>. Dự án phát triển một đặc vụ mới, tạo hình nhân vật 3D, thiết kế bộ kỹ năng, Key Art, animation và môi trường bản đồ theo một định hướng hình ảnh thống nhất.</p>
+   <p style="margin-top:16px">Trọng tâm là kết hợp chất hình ảnh chiến thuật, hiện đại của VALORANT với cảm hứng từ thần thoại và kiến trúc Hy Lạp cổ đại.</p>
+  </div>
+  <div class="project-meta-panel reveal">
+   <img class="project-avatar" src="assets/images/project-avatar.png" alt="NEXUS project icon">
+   <div>
+    <div class="chapter-label">PROJECT INFORMATION</div>
+    <div class="project-meta">
+     <div class="data-row"><span>Tên dự án</span><b>NEXUS</b></div>
+     <div class="data-row"><span>Thể loại</span><b>Fan - Expansion</b></div>
+     <div class="data-row"><span>Thời gian</span><b>13/9/2026 - 15/11/2026</b></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="art">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="eyebrow">02 / Research & art direction</div><h2>ĐỊNH HƯỚNG<br><span class="red">NGHỆ THUẬT</span></h2></div>
+   <p>Ngôn ngữ tạo hình Stylized Fantasy, ưu tiên silhouette dễ nhận diện, hình khối rõ ràng và độ tương phản mạnh.</p>
+  </div>
+  <div class="two-col">
+   <div class="reveal"><div class="visual image-visual wide"><img src="assets/images/art-direction-moodboard.png" alt="Moodboard định hướng nghệ thuật" loading="lazy"></div></div>
+   <div class="reveal" style="display:flex;flex-direction:column;justify-content:center;padding:12px 0">
+    <div class="chapter-label">CORE VISUAL LANGUAGE</div>
+    <h3 class="display" style="font-size:38px;margin-bottom:18px">Mythology × Technology</h3>
+    <p class="muted" style="font-size:13px">Bối cảnh Hy Lạp kết hợp kiến trúc cổ đại như cột, đền thờ, tượng và mosaic với các yếu tố hiện đại. Ba cặp ý tưởng chính: Ancient × Modern, Mythology × Technology, Human × Supernatural.</p>
+    <div class="palette">
+     <div class="swatch" style="background:#19111B">19111B</div>
+     <div class="swatch" style="background:#333748">333748</div>
+     <div class="swatch" style="background:#841E2A">841E2A</div>
+     <div class="swatch" style="background:#D1132A">D1132A</div>
+     <div class="swatch" style="background:#C9D2DA;color:#15151a">C9D2DA</div>
+    </div>
+   </div>
+  </div>
+  <div class="three-col" style="margin-top:24px">
+   <div class="card reveal"><div class="card-body"><div class="chapter-label">01 / SHAPE</div><h3>Clear silhouette</h3><p>Hình khối tinh giản, dễ đọc và có tính biểu tượng.</p></div></div>
+   <div class="card reveal"><div class="card-body"><div class="chapter-label">02 / COLOR</div><h3>Strong contrast</h3><p>Bảng màu giới hạn, nhấn mạnh tương phản sáng tối.</p></div></div>
+   <div class="card reveal"><div class="card-body"><div class="chapter-label">03 / WORLD</div><h3>Stylized fantasy</h3><p>Kết nối thần thoại, kiến trúc cổ và công nghệ hiện đại.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="agent">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="eyebrow">03 / Agent design</div><h2>AGENT<span class="red">.</span></h2></div>
+   <p>Đặc vụ trung tâm của dự án — lấy cảm hứng từ <b>HADES</b> và hình tượng thế giới ngầm trong thần thoại Hy Lạp.</p>
+  </div>
+  <div class="agent-layout">
+   <div class="reveal"><div class="visual image-visual agent-main-image"><img src="assets/images/regis-character-showcase.png" alt="REGIS character showcase" loading="lazy"></div></div>
+   <div class="agent-info reveal">
+    <span class="tag">CONTROLLER · GREEK ORIGIN</span>
+    <h3>REGIS</h3>
+    <p><b>REGIS</b> được xây dựng với cảm giác lạnh lùng, bí ẩn và quyền lực siêu nhiên. Thiết kế sử dụng tóc trắng bạc vuốt ngược, vương miện đỏ, gương mặt góc cạnh và trang phục tối màu có điểm nhấn đỏ.</p>
+    <div class="data-list">
+     <div class="data-row"><span>Role</span><b>Controller</b></div>
+     <div class="data-row"><span>Origin</span><b>Greek</b></div>
+     <div class="data-row"><span>Height</span><b>185 cm</b></div>
+     <div class="data-row"><span>Inspiration</span><b>Hades</b></div>
+     <div class="data-row"><span>Visual theme</span><b>Darkness / Hellfire</b></div>
+    </div>
+   </div>
+  </div>
+  <div class="three-col" style="margin-top:24px">
+   <div class="reveal"><div class="visual image-visual agent-detail-image"><img src="assets/images/regis-concept-sketch.png" alt="REGIS concept sketch" loading="lazy"></div></div>
+   <div class="reveal"><div class="visual image-visual agent-detail-image"><img src="assets/images/regis-design-sheet.png" alt="REGIS character design sheet" loading="lazy"></div></div>
+   <div class="reveal"><div class="visual image-visual agent-detail-image"><img src="assets/images/regis-detail-study.png" alt="REGIS outfit and accessory detail" loading="lazy"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="model">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="eyebrow">04 / 3D character production</div><h2>3D <span class="red">MODEL</span></h2></div>
+   <p>Quy trình tạo hình nhân vật 3D được thực hiện trong Blender, từ mesh, UV, texture đến rigging.</p>
+  </div>
+  <div class="two-col">
+   <div class="reveal"><div class="video-frame model-video-frame"><video autoplay muted loop playsinline preload="auto" poster="assets/images/regis-3d-render.png" aria-label="REGIS 3D character model showcase"><source src="assets/videos/character-3d-model.mp4" type="video/mp4"></video></div></div>
+    
+   <div>
+    <div class="three-col" style="grid-template-columns:1fr 1fr">
+     <div class="visual image-visual reveal"><img src="assets/images/WireFrame.png" alt="REGIS wireframe mesh" loading="lazy"></div>
+     <div class="visual image-visual reveal"><img src="assets/images/UV Map.png" alt="REGIS UV map" loading="lazy"></div>
+     <div class="visual image-visual reveal"><img src="assets/images/Texture.png" alt="REGIS texture sheet" loading="lazy"></div>
+     <div class="visual image-visual reveal"><img src="assets/images/Rigging.png" alt="REGIS rigging" loading="lazy"></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+     <div class="card-body">
+      <div class="chapter-label">MODEL STATISTICS</div>
+      <div class="data-row"><span>Vertices</span><b>66,185</b></div>
+      <div class="data-row"><span>Edges</span><b>137,701</b></div>
+      <div class="data-row"><span>Faces</span><b>71,388</b></div>
+      <div class="data-row"><span>Triangles</span><b>130,641</b></div>
+      <div class="data-row"><span>Mesh objects</span><b>14</b></div>
+      <div class="data-row"><span>Texture size</span><b>2048 × 2048</b></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="skills">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="eyebrow">05 / Skills, Key Art & Animation</div><h2>SKILLS,<br><span class="red">KEY ART &amp; ANIMATION</span></h2></div>
+   <p>Phát triển bộ icon, hiệu ứng kỹ năng, Key Art truyền thông và animation giới thiệu nhân vật.</p>
+  </div>
+  <div class="four-col">
+   <div class="skill-card reveal"><div class="skill-image"><img src="assets/images/Shroud - SKill Icon.png" alt="SHROUD skill icon" loading="lazy"></div><div class="skill-no">01</div><h3>Shroud</h3><p>Kỹ năng thường · Luồng năng lượng chuyển thành smoke che tầm nhìn.</p></div>
+   <div class="skill-card reveal"><div class="skill-image"><img src="assets/images/Inferno - Skill Icon.png" alt="INFERNO skill icon" loading="lazy"></div><div class="skill-no">02</div><h3>Inferno</h3><p>Kỹ năng thường · Hiệu ứng năng lượng theo mô tả trong hồ sơ dự án.</p></div>
+   <div class="skill-card reveal"><div class="skill-image"><img src="assets/images/Gate - Skill Icon.png" alt="GATE skill icon" loading="lazy"></div><div class="skill-no">03</div><h3>Gate</h3><p>Kỹ năng đặc trưng · Một phần trong bộ kỹ năng của REGIS.</p></div>
+   <div class="skill-card reveal"><div class="skill-image"><img src="assets/images/UnderWorld - Skill Icon.png" alt="UNDERWORLD skill icon" loading="lazy"></div><div class="skill-no">04</div><h3>Underworld</h3><p>Ultimate · Kỹ năng tối thượng của đặc vụ.</p></div>
+  </div>
+  <div style="margin-top:55px" class="reveal">
+   <div class="chapter-label">PRODUCTION PIPELINE / VFX</div>
+   <div class="process chevron-process">
+    <div><b>01</b><span>Mesh / Particle</span></div>
+    <div><b>02</b><span>Shader</span></div>
+    <div><b>03</b><span>Inspector</span></div>
+    <div><b>04</b><span>Timeline</span></div>
+   </div>
+   <div class="vfx-grid">
+    <div class="visual vfx-frame video-frame"><video autoplay muted loop playsinline preload="auto"><source src="assets/videos/shroud.mp4" type="video/mp4"></video></div>
+    <div class="visual vfx-frame video-frame"><video autoplay muted loop playsinline preload="auto"><source src="assets/videos/inferno.mp4" type="video/mp4"></video></div>
+    <div class="visual vfx-frame video-frame"><video autoplay muted loop playsinline preload="auto"><source src="assets/videos/gate.mp4" type="video/mp4"></video></div>
+    <div class="visual vfx-frame video-frame"><video autoplay muted loop playsinline preload="auto"><source src="assets/videos/underworld.mp4" type="video/mp4"></video></div>
+   </div>
+  </div>
+  <div style="margin-top:65px">
+   <div class="chapter-label">KEY ART COLLECTION</div>
+   <div class="three-col keyart-grid">
+    <div class="gallery-item reveal" data-title="Key Art 01 — Agent Showcase"><div class="visual image-visual wide"><img src="assets/images/Key Art 1.png" alt="NEXUS Key Art 1" loading="lazy"></div><div class="gallery-caption"><span>Agent showcase</span><span>01 ↗</span></div></div>
+    <div class="gallery-item reveal" data-title="Key Art 02 — Character Introduction"><div class="visual image-visual wide"><img src="assets/images/Key Art 2.png" alt="NEXUS Key Art 2" loading="lazy"></div><div class="gallery-caption"><span>Character intro</span><span>02 ↗</span></div></div>
+    <div class="gallery-item reveal" data-title="Key Art 03 — Seasonal Showcase"><div class="visual image-visual wide"><img src="assets/images/Key Art 3.png" alt="NEXUS Key Art 3" loading="lazy"></div><div class="gallery-caption"><span>Seasonal showcase</span><span>03 ↗</span></div></div>
+    <div class="gallery-item reveal" data-title="Key Art 04 — Agent Launch"><div class="visual image-visual wide"><img src="assets/images/Key Art 4.png" alt="NEXUS Key Art 4" loading="lazy"></div><div class="gallery-caption"><span>Agent launch</span><span>04 ↗</span></div></div>
+    <div class="gallery-item reveal" data-title="Key Art 05 — Loading Screen"><div class="visual image-visual wide"><img src="assets/images/Key Art 5.png" alt="NEXUS Key Art 5" loading="lazy"></div><div class="gallery-caption"><span>Loading screen</span><span>05 ↗</span></div></div>
+    <div class="gallery-item reveal" data-title="Key Art 06 — Event Visual"><div class="visual image-visual wide"><img src="assets/images/Key Art 6.png" alt="NEXUS Key Art 6" loading="lazy"></div><div class="gallery-caption"><span>Event visual</span><span>06 ↗</span></div></div>
+   </div>
+  </div>
+  <div class="two-col animation-process-images" style="margin-top:60px">
+   <div class="visual image-visual reveal"><img src="assets/images/Spine 2D  Rigging.png" alt="Spine 2D rigging workflow" loading="lazy"></div>
+   <div class="visual image-visual reveal"><img src="assets/images/After Effect  Composite.png" alt="After Effects composite" loading="lazy"></div>
+  </div>
+  <div class="process chevron-process animation-pipeline reveal">
+   <div><b>01</b><span>Concept</span></div>
+   <div><b>02</b><span>Rigging</span></div>
+   <div><b>03</b><span>Effect</span></div>
+   <div><b>04</b><span>Composite</span></div>
+  </div>
+  <p class="muted" style="font-size:11px;margin-top:14px">Animation pipeline: Spine 2D để dựng xương và tạo chuyển động; After Effects để ghép lớp, thêm VFX, chỉnh nhịp và xuất video. Output được ghi trong tài liệu: 3840 × 2160.</p>
+  <div class="animation-showcase video-frame reveal"><video autoplay muted loop playsinline preload="auto" aria-label="REGIS animation showcase"><source src="assets/videos/animation-showcase.mp4" type="video/mp4"></video></div>
+ </div>
+</section>
+
+<section class="section" id="map">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="eyebrow">06 / Environment design</div><h2>THIẾT KẾ<br><span class="red">MÔI TRƯỜNG</span></h2></div>
+   <p>Một bản đồ chiến thuật lấy cảm hứng từ thần thoại và kiến trúc Hy Lạp, phát triển từ layout đến scene render.</p>
+  </div>
+  <div class="visual wide reveal video-frame"><video autoplay muted loop playsinline preload="auto" poster="assets/images/MapHeroRender.png"><source src="assets/videos/environment-3d-map-showcase.mp4" type="video/mp4"></video></div>
+  <div class="map-facts reveal">
+   <span class="tag">MAP RATIO / 15:13</span><span class="tag">02 SITES</span><span class="tag">SPIKE PLANT</span><span class="tag">BLENDER</span>
+  </div>
+  <div class="two-col">
+   <div class="visual image-visual reveal"><img src="assets/images/Top View.png" alt="Map top view layout" loading="lazy"></div>
+   <div class="visual image-visual reveal"><img src="assets/images/FrontVIew.png" alt="Map blockout and level structure" loading="lazy"></div>
+  </div>
+  <div style="margin-top:55px" class="chapter-label">MAP LOCATIONS / SCENE RENDERS</div>
+  <div class="three-col">
+   <div class="gallery-item reveal" data-title="B Site Main"><div class="visual image-visual wide"><img src="assets/images/B Site Main.png" alt="B Site Main scene render" loading="lazy"></div><div class="gallery-caption"><span>B Site Main</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="B Connector"><div class="visual image-visual wide"><img src="assets/images/B Connector.png" alt="B Connector scene render" loading="lazy"></div><div class="gallery-caption"><span>B Connector</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="Mid"><div class="visual image-visual wide"><img src="assets/images/MID.png" alt="Mid scene render" loading="lazy"></div><div class="gallery-caption"><span>Mid</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="A Site"><div class="visual image-visual wide"><img src="assets/images/A Site.png" alt="A Site scene render" loading="lazy"></div><div class="gallery-caption"><span>A Site</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="A Connector"><div class="visual image-visual wide"><img src="assets/images/A Connector.png" alt="A Connector scene render" loading="lazy"></div><div class="gallery-caption"><span>A Connector</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="Attackers Spawn"><div class="visual image-visual wide"><img src="assets/images/Attacker Spawn.png" alt="Attackers Spawn scene render" loading="lazy"></div><div class="gallery-caption"><span>Attackers Spawn</span><span>↗</span></div></div>
+  </div>
+  <div style="margin-top:45px">
+   <div class="chapter-label">MATERIAL STUDY</div>
+   <div class="study-grid">
+    <div class="visual image-visual"><img src="assets/images/Material 1.png" alt="Material study 1 - Concrete" loading="lazy"></div>
+    <div class="visual image-visual"><img src="assets/images/Material 2.png" alt="Material study 2 - Metal" loading="lazy"></div>
+    <div class="visual image-visual"><img src="assets/images/Material 3.png" alt="Material study 3 - Wood" loading="lazy"></div>
+    <div class="visual image-visual"><img src="assets/images/Material 4.png" alt="Material study 4 - Fabric" loading="lazy"></div>
+    <div class="visual image-visual"><img src="assets/images/Material 5.png" alt="Material study 5 - Stone" loading="lazy"></div>
+    <div class="visual image-visual"><img src="assets/images/Material 6.png" alt="Material study 6 - Earth" loading="lazy"></div>
+   </div>
+  </div>
+  <div style="margin-top:38px">
+   <div class="chapter-label">LIGHTING STUDY</div>
+   <div class="lighting-grid">
+    <div class="visual image-visual"><img src="assets/images/Lighting 01 - Dawn.png" alt="Dawn lighting study" loading="lazy"></div>
+    <div class="visual image-visual"><img src="assets/images/Lighting 2 - Final Lighting.png" alt="Final lighting study" loading="lazy"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="conclusion">
+ <div class="container">
+  <div class="conclusion reveal">
+   <div class="eyebrow">07 / Project wrap-up</div>
+   <h2>TỔNG KẾT<br><span class="red">DỰ ÁN</span></h2>
+   <p class="muted" style="max-width:700px;font-size:14px">NEXUS kết nối nghiên cứu định hướng nghệ thuật, thiết kế đặc vụ, tạo hình 3D, phát triển kỹ năng, Key Art, animation và môi trường bản đồ trong một hệ thống hình ảnh chung. Các phần việc cùng hướng đến việc mở rộng thế giới dự án theo tinh thần Ancient × Modern và Mythology × Technology.</p>
+   <div class="map-facts"><span class="tag">CHARACTER DESIGN</span><span class="tag">3D MODELING</span><span class="tag">VFX & ANIMATION</span><span class="tag">ENVIRONMENT ART</span></div>
+  </div>
+  <p class="muted" style="font-size:10px;margin-top:18px">Phần tổng kết này được biên tập từ các hạng mục và quy trình được trình bày trong tài liệu dự án; không phải trích dẫn một mục đánh giá riêng trong PDF.</p>
+ </div>
+</section>
+
+<section class="section" id="gallery">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="eyebrow">08 / Visual archive</div><h2>GALLERY</h2></div>
+   <p>Thư viện tổng hợp — thay các khung minh họa bằng hình ảnh hoàn thiện từ đồ án.</p>
+  </div>
+  <div class="four-col gallery-grid">
+   <div class="gallery-item reveal" data-title="Agent Concept"><div class="visual image-visual "><img src="assets/images/regis-character-showcase.png" alt="REGIS agent concept" loading="lazy"></div><div class="gallery-caption"><span>Agent concept</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="Character 3D"><div class="visual image-visual "><img src="assets/images/regis-3d-render.png" alt="REGIS 3D character render" loading="lazy"></div><div class="gallery-caption"><span>3D character</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="Skill VFX"><div class="visual image-visual"><img src="assets/images/Shroud - SKill Icon.png" alt="Skill icon collection" loading="lazy"></div><div class="gallery-caption"><span>Skill VFX</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="Key Art"><div class="visual image-visual fit-cover"><img src="assets/images/hero-background.png" alt="NEXUS key art" loading="lazy"></div><div class="gallery-caption"><span>Key Art</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="Animation"><div class="visual video-frame"><video autoplay muted loop playsinline preload="auto"><source src="assets/videos/animation-showcase.mp4" type="video/mp4"></video></div><div class="gallery-caption"><span>Animation</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="Map Layout"><div class="visual image-visual"><img src="assets/images/Top View.png" alt="Map layout" loading="lazy"></div><div class="gallery-caption"><span>Map layout</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="Environment"><div class="visual image-visual "><img src="assets/images/art-direction-moodboard.png" alt="NEXUS art direction reference" loading="lazy"></div><div class="gallery-caption"><span>Environment</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="Material & Lighting"><div class="visual image-visual"><img src="assets/images/Material 1.png" alt="Material study" loading="lazy"></div><div class="gallery-caption"><span>Material study</span><span>↗</span></div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="container">
+  <div class="footer-top">
+   <div><div class="footer-logo">NEXUS<span class="red">.</span></div></div>
+   <p>NEXUS là dự án fan expansion độc lập lấy cảm hứng từ VALORANT. Đây không phải sản phẩm chính thức và không đại diện cho Riot Games.</p>
+  </div>
+  <div class="footer-bottom"><span>© 2026 · NEXUS PROJECT</span><span>INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH RIOT GAMES</span></div>
+ </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+ <button id="closeLightbox" aria-label="Đóng">×</button>
+ <div class="lightbox-inner"><div class="visual image-visual" id="lightboxVisual"><div class="placeholder"><b id="lightboxTitle">PROJECT IMAGE</b><small>Thay bằng hình ảnh gốc</small></div></div><p id="lightboxCaption" style="margin-top:15px;color:#aaa;font-size:12px"></p></div>
+</div>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+  });
+ },{threshold:.08,rootMargin:'0px 0px -7% 0px'});
+ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}else{
+ document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+}
+
+const lightbox=document.getElementById('lightbox');
+const title=document.getElementById('lightboxTitle');
+const caption=document.getElementById('lightboxCaption');
+const lightboxVisual=document.getElementById('lightboxVisual');
+document.querySelectorAll('.gallery-item').forEach(item=>{
+ item.addEventListener('click',()=>{
+  const name=item.dataset.title||'Project image';
+  title.textContent=name.toUpperCase();
+  caption.textContent=name;
+  const sourceImage=item.querySelector('.visual img');
+  lightboxVisual.innerHTML='';
+  if(sourceImage){
+   const enlarged=document.createElement('img');
+   enlarged.src=sourceImage.src;
+   enlarged.alt=sourceImage.alt;
+   lightboxVisual.appendChild(enlarged);
+  }else{
+   const fallback=document.createElement('div');
+   fallback.className='placeholder';
+   const strong=document.createElement('b'); strong.textContent=name.toUpperCase(); const small=document.createElement('small'); small.textContent='Nội dung đang được cập nhật'; fallback.append(strong,small);
+   lightboxVisual.appendChild(fallback);
+  }
+  lightbox.classList.add('open');
+ });
+});
+function closeLightbox(){lightbox.classList.remove('open')}
+document.getElementById('closeLightbox').addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+</script>
+</body>
+</html>
