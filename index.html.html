@@ -67,7 +67,7 @@ linear-gradient(0deg,#101014 0%,transparent 30%)}
 .ticker-track span{color:var(--red)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.intro-copy h2{font:800 clamp(48px,7vw,86px)/.9 var(--display);text-transform:uppercase;margin:18px 0 25px}
+.intro-copy h2{font:800 clamp(48px,7vw,86px)/.95 var(--display);text-transform:uppercase;margin:18px 0 25px}
 .intro-copy p{color:var(--muted);font-size:14px;max-width:540px}
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
 .stat{background:var(--panel);padding:28px}
@@ -117,7 +117,7 @@ linear-gradient(0deg,#101014 0%,transparent 30%)}
 .gallery-caption{display:flex;justify-content:space-between;gap:10px;padding:12px 0;font-size:11px;text-transform:uppercase;letter-spacing:1px}
 .gallery-caption span:last-child{color:var(--red)}
 .conclusion{background:linear-gradient(120deg,#21171b,#121216);padding:60px;border:1px solid rgba(255,70,85,.25)}
-.conclusion h2{font:800 clamp(42px,7vw,76px)/.9 var(--display);text-transform:uppercase;margin:20px 0}
+.conclusion h2{font:800 clamp(42px,7vw,76px)/.95 var(--display);text-transform:uppercase;margin:20px 0}
 .footer{padding:60px 0 30px;background:#0b0b0e}
 .footer-top{display:flex;justify-content:space-between;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .footer-logo{font:900 60px var(--display);letter-spacing:4px}
@@ -184,7 +184,7 @@ linear-gradient(0deg,#101014 0%,transparent 30%)}
 .hero-kicker{margin-bottom:22px}
 .project-overview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:36px;align-items:stretch}
 .project-meta-panel{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:26px}
-.project-avatar{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain;display:block;filter:brightness(0) saturate(100%) invert(34%) sepia(86%) saturate(2861%) hue-rotate(328deg) brightness(101%) contrast(102%)}
+.project-avatar{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain;display:block;filter:brightness(0) saturate(100%) invert(42%) sepia(97%) saturate(4212%) hue-rotate(328deg) brightness(101%) contrast(102%)}
 .project-meta{border-top:1px solid var(--line)}
 .project-meta .data-row{gap:18px}
 .project-meta .data-row b{text-align:right}
@@ -423,6 +423,21 @@ linear-gradient(0deg,#101014 0%,transparent 30%)}
  .reveal{opacity:1!important;transform:none!important;filter:none!important;}
 }
 
+
+/* NEXUS update: concept map, balanced scene render grid, and gallery cleanup */
+.concept-map-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.concept-map-item{min-width:0}
+.concept-map-heading{font:800 14px var(--display);letter-spacing:2px;color:var(--red);margin:0 0 12px}
+.concept-map-item .visual{width:100%;aspect-ratio:16/9;overflow:hidden;background:#111116}
+.concept-map-item .visual img{width:100%;height:100%;object-fit:contain}
+.map-render-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.map-render-grid .gallery-item{min-width:0}
+.map-render-grid .visual{width:100%;aspect-ratio:16/9;overflow:hidden;background:#111116}
+.map-render-grid .visual img{width:100%;height:100%;object-fit:contain}
+#gallery .gallery-caption{display:none}
+.intro-copy h2,.conclusion h2{line-height:.95}
+@media(max-width:560px){.map-render-grid{grid-template-columns:1fr;gap:22px}.concept-map-grid{gap:22px}}
+
 </style>
 </head>
 <body>
@@ -640,14 +655,22 @@ linear-gradient(0deg,#101014 0%,transparent 30%)}
    <div class="visual image-visual reveal"><img src="assets/images/Top View.png" alt="Map top view layout" loading="lazy"></div>
    <div class="visual image-visual reveal"><img src="assets/images/FrontVIew.png" alt="Map blockout and level structure" loading="lazy"></div>
   </div>
+  <div style="margin-top:55px" class="chapter-label">CONCEPT MAP</div>
+  <div class="concept-map-grid">
+   <div class="concept-map-item reveal"><div class="concept-map-heading">SITE A</div><div class="visual image-visual wide"><img src="assets/images/Site A - Concept Map.png" alt="Site A concept map" loading="lazy"></div></div>
+   <div class="concept-map-item reveal"><div class="concept-map-heading">SITE B</div><div class="visual image-visual wide"><img src="assets/images/Site B - Concept Map.png" alt="Site B concept map" loading="lazy"></div></div>
+   <div class="concept-map-item reveal"><div class="concept-map-heading">B MAIN</div><div class="visual image-visual wide"><img src="assets/images/B Main - Concept Map.png" alt="B Main concept map" loading="lazy"></div></div>
+  </div>
   <div style="margin-top:55px" class="chapter-label">MAP LOCATIONS / SCENE RENDERS</div>
-  <div class="three-col">
+  <div class="map-render-grid">
    <div class="gallery-item reveal" data-title="B Site Main"><div class="visual image-visual wide"><img src="assets/images/B Site Main.png" alt="B Site Main scene render" loading="lazy"></div><div class="gallery-caption"><span>B Site Main</span><span>↗</span></div></div>
    <div class="gallery-item reveal" data-title="B Connector"><div class="visual image-visual wide"><img src="assets/images/B Connector.png" alt="B Connector scene render" loading="lazy"></div><div class="gallery-caption"><span>B Connector</span><span>↗</span></div></div>
    <div class="gallery-item reveal" data-title="Mid"><div class="visual image-visual wide"><img src="assets/images/MID.png" alt="Mid scene render" loading="lazy"></div><div class="gallery-caption"><span>Mid</span><span>↗</span></div></div>
    <div class="gallery-item reveal" data-title="A Site"><div class="visual image-visual wide"><img src="assets/images/A Site.png" alt="A Site scene render" loading="lazy"></div><div class="gallery-caption"><span>A Site</span><span>↗</span></div></div>
    <div class="gallery-item reveal" data-title="A Connector"><div class="visual image-visual wide"><img src="assets/images/A Connector.png" alt="A Connector scene render" loading="lazy"></div><div class="gallery-caption"><span>A Connector</span><span>↗</span></div></div>
    <div class="gallery-item reveal" data-title="Attackers Spawn"><div class="visual image-visual wide"><img src="assets/images/Attacker Spawn.png" alt="Attackers Spawn scene render" loading="lazy"></div><div class="gallery-caption"><span>Attackers Spawn</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="B Site"><div class="visual image-visual wide"><img src="assets/images/B Site - Map location Scene Renders.png" alt="B Site scene render" loading="lazy"></div><div class="gallery-caption"><span>B Site</span><span>↗</span></div></div>
+   <div class="gallery-item reveal" data-title="Defender Spawn"><div class="visual image-visual wide"><img src="assets/images/Defender Spawn - Map location Scene Renders.png" alt="Defender Spawn scene render" loading="lazy"></div><div class="gallery-caption"><span>Defender Spawn</span><span>↗</span></div></div>
   </div>
   <div style="margin-top:45px">
    <div class="chapter-label">MATERIAL STUDY</div>
